@@ -1,0 +1,1 @@
+<view class="page"><view class="title">{{pageTitle}}</view></view>

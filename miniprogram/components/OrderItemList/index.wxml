@@ -1,0 +1,10 @@
+<wxs src="../../utils/money.wxs" module="money" />
+<view class="wrap">
+  <td-cell-group bordered="{{true}}">
+    <block wx:for="{{items}}" wx:key="sku_id">
+      <td-cell title="{{item.name}}" note="型号：{{item.sku_name}}" description="数量：{{item.qty}}">
+        <view slot="right-icon" class="price">¥{{money.formatFen(item.price_fen)}}</view>
+      </td-cell>
+    </block>
+  </td-cell-group>
+</view>

@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "td-cell": "tdesign-miniprogram/cell/cell",
+    "td-cell-group": "tdesign-miniprogram/cell/cell-group"
+  }
+}

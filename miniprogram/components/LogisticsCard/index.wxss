@@ -1,0 +1,8 @@
+.wrap { border-radius: 16rpx; overflow: hidden; }
+.trace, .trace-empty { margin-top: 16rpx; background: #fff; border-radius: 16rpx; padding: 16rpx; }
+.trace-title { font-size: 26rpx; font-weight: 600; margin-bottom: 12rpx; }
+.trace-item { padding: 12rpx 0; border-bottom: 1rpx solid #f0f0f0; }
+.trace-item:last-child { border-bottom: none; }
+.time { font-size: 22rpx; color: #999; margin-bottom: 6rpx; }
+.desc { font-size: 24rpx; color: #333; }
+.empty-text { font-size: 24rpx; color: #999; }

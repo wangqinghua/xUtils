@@ -1,0 +1,8 @@
+<wxs src="../../utils/money.wxs" module="money" />
+<view class="wrap">
+  <td-cell-group bordered="{{true}}">
+    <td-cell title="商品金额" note="¥{{money.formatFen(total_amount_fen)}}" />
+    <td-cell title="运费" note="¥{{money.formatFen(freight_fen)}}" />
+    <td-cell title="应付金额" note="¥{{money.formatFen(payable_amount_fen)}}" />
+  </td-cell-group>
+</view>

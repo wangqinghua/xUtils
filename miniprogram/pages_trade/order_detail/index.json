@@ -1,0 +1,15 @@
+{
+  "navigationBarTitleText": "订单详情",
+  "usingComponents": {
+    "td-empty": "tdesign-miniprogram/empty/empty",
+    "td-loading": "tdesign-miniprogram/loading/loading",
+    "td-button": "tdesign-miniprogram/button/button",
+    "td-cell": "tdesign-miniprogram/cell/cell",
+    "td-cell-group": "tdesign-miniprogram/cell/cell-group",
+    "td-notice-bar": "tdesign-miniprogram/notice-bar/notice-bar",
+    "AddressCard": "/components/AddressCard/index",
+    "OrderItemList": "/components/OrderItemList/index",
+    "AmountSummary": "/components/AmountSummary/index",
+    "LogisticsCard": "/components/LogisticsCard/index"
+  }
+}

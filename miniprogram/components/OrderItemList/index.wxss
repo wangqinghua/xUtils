@@ -1,0 +1,2 @@
+.wrap { border-radius: 16rpx; overflow: hidden; }
+.price { color: #111; font-weight: 600; font-size: 26rpx; }

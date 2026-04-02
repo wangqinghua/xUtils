@@ -1,0 +1,32 @@
+<wxs src="../../utils/money.wxs" module="money" />
+<view class="list">
+  <block wx:for="{{items}}" wx:key="cart_item_id">
+    <td-swipe-cell>
+      <view slot="right">
+        <td-button theme="danger" size="small" bind:tap="onRemove" data-id="{{item.cart_item_id}}">删除</td-button>
+      </view>
+      <view class="item">
+        <td-checkbox
+          checked="{{item.checked}}"
+          bind:change="onCheck"
+          data-id="{{item.cart_item_id}}"
+        />
+        <image class="thumb" src="{{item.image_url || ''}}" mode="aspectFill" />
+        <view class="info">
+          <view class="name">{{item.name}}</view>
+          <view class="sku">{{item.sku_name}}</view>
+          <view class="price-row">
+            <view class="price">¥{{money.formatFen(item.price_fen)}}</view>
+            <td-stepper
+              value="{{item.qty}}"
+              min="1"
+              max="999"
+              bind:change="onQtyChange"
+              data-id="{{item.cart_item_id}}"
+            />
+          </view>
+        </view>
+      </view>
+    </td-swipe-cell>
+  </block>
+</view>

@@ -1,0 +1,6 @@
+var money = {
+  formatFen: function(fen) {
+    return (fen / 100).toFixed(2);
+  }
+};
+module.exports = money;

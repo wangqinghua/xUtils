@@ -1,0 +1,19 @@
+<view class="wrap">
+  <td-cell-group bordered="{{true}}">
+    <td-cell title="物流公司" note="{{logistics.company || '暂无'}}" />
+    <td-cell title="运单号" note="{{logistics.tracking_no || '暂无'}}" />
+  </td-cell-group>
+  <view class="trace" wx:if="{{(logistics.trace || []).length > 0}}">
+    <view class="trace-title">物流轨迹</view>
+    <block wx:for="{{logistics.trace}}" wx:key="time">
+      <view class="trace-item">
+        <view class="time">{{item.time}}</view>
+        <view class="desc">{{item.desc}}</view>
+      </view>
+    </block>
+  </view>
+  <view class="trace-empty" wx:else>
+    <view class="trace-title">物流轨迹</view>
+    <view class="empty-text">暂无轨迹</view>
+  </view>
+</view>
