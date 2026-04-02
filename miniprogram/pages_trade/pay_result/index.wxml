@@ -1,0 +1,55 @@
+<view class="page">
+  <!-- 结果图标与文案 -->
+  <view class="result-section">
+    <view class="icon-wrap">
+      <td-icon
+        wx:if="{{result === 'success'}}"
+        name="check-circle"
+        size="80"
+        color="#07c160"
+      />
+      <td-icon
+        wx:elif="{{result === 'cancel'}}"
+        name="close-circle"
+        size="80"
+        color="#faad14"
+      />
+      <td-icon
+        wx:else
+        name="close-circle"
+        size="80"
+        color="#f5222d"
+      />
+    </view>
+
+    <view class="result-title">{{resultTitle}}</view>
+    <view class="result-desc">{{resultDesc}}</view>
+
+    <view wx:if="{{orderId}}" class="order-id-text">
+      订单号：{{orderId}}
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="actions">
+    <td-button
+      wx:if="{{orderId}}"
+      theme="primary"
+      block
+      bind:tap="onViewOrder"
+    >
+      查看订单
+    </td-button>
+
+    <view class="gap" />
+
+    <td-button
+      theme="default"
+      variant="outline"
+      block
+      bind:tap="onGoHome"
+    >
+      返回首页
+    </td-button>
+  </view>
+</view>

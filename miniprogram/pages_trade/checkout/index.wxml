@@ -1,0 +1,44 @@
+<view class="page">
+  <view wx:if="{{pageState === 'loading'}}" class="loading">
+    <td-loading theme="circular" text="加载中..." />
+  </view>
+  <view wx:elif="{{pageState === 'error'}}" class="error">
+    <td-empty description="加载失败，请重试" />
+    <view class="retry"><td-button theme="primary" bind:tap="onRetry">重试</td-button></view>
+  </view>
+  <view wx:else class="content">
+    <view class="card">
+      <view class="card-title">收货地址（必填）</view>
+      <view wx:if="{{address}}">
+        <AddressCard address="{{address}}" bind:tap="onChooseAddress" />
+      </view>
+      <view wx:else>
+        <td-notice-bar content="请选择收货地址（必填）" />
+        <view class="choose-btn">
+          <td-button theme="primary" variant="outline" block bind:tap="onChooseAddress">选择地址</td-button>
+        </view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="card-title">商品清单</view>
+      <OrderItemList items="{{itemsPreview}}" />
+    </view>
+    <view class="card">
+      <view class="card-title">金额</view>
+      <AmountSummary
+        total_amount_fen="{{totalAmountFen}}"
+        freight_fen="{{freightFen}}"
+        payable_amount_fen="{{payableAmountFen}}"
+      />
+    </view>
+    <view class="card">
+      <view class="card-title">备注（选填）</view>
+      <td-textarea value="{{remark}}" placeholder="给商家留言" maxlength="200" bind:change="onRemarkChange" />
+    </view>
+    <view class="bottom">
+      <td-button theme="primary" block loading="{{submitting}}" disabled="{{submitDisabled}}" bind:tap="onSubmit">
+        提交订单并支付
+      </td-button>
+    </view>
+  </view>
+</view>

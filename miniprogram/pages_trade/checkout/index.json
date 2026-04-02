@@ -1,0 +1,13 @@
+{
+  "navigationBarTitleText": "确认订单",
+  "usingComponents": {
+    "td-empty": "tdesign-miniprogram/empty/empty",
+    "td-loading": "tdesign-miniprogram/loading/loading",
+    "td-button": "tdesign-miniprogram/button/button",
+    "td-notice-bar": "tdesign-miniprogram/notice-bar/notice-bar",
+    "td-textarea": "tdesign-miniprogram/textarea/textarea",
+    "AddressCard": "/components/AddressCard/index",
+    "OrderItemList": "/components/OrderItemList/index",
+    "AmountSummary": "/components/AmountSummary/index"
+  }
+}

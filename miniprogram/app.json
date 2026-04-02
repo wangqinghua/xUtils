@@ -1,0 +1,45 @@
+{
+  "pages": [
+    "pages/home/index"
+  ],
+  "subpackages": [
+    {
+      "root": "pages_trade",
+      "pages": [
+        "checkout/index",
+        "order_detail/index",
+        "pay_result/index"
+      ]
+    },
+    {
+      "root": "pages_account",
+      "pages": [
+        "auth_gate/index"
+      ]
+    },
+    {
+      "root": "pages_after_sale",
+      "pages": [
+        "after_sale_list/index",
+        "after_sale_apply/index",
+        "after_sale_detail/index"
+      ]
+    }
+  ],
+  "tabBar": {
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页"
+      }
+    ]
+  },
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "xUtils Shop",
+    "navigationBarTextStyle": "black"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

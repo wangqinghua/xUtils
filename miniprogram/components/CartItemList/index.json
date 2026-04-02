@@ -1,0 +1,9 @@
+{
+  "component": true,
+  "usingComponents": {
+    "td-checkbox": "tdesign-miniprogram/checkbox/checkbox",
+    "td-stepper": "tdesign-miniprogram/stepper/stepper",
+    "td-swipe-cell": "tdesign-miniprogram/swipe-cell/swipe-cell",
+    "td-button": "tdesign-miniprogram/button/button"
+  }
+}

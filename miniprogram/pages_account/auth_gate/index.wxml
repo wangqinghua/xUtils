@@ -1,0 +1,51 @@
+<view class="page">
+  <view class="hero">
+    <td-icon name="user-circle" size="80" color="#0052d9" />
+    <view class="hero-title">授权登录</view>
+    <view class="hero-desc">
+      下单、支付、售后均需要授权手机号
+      <br/>以便我们为您提供完整的购物服务
+    </view>
+  </view>
+
+  <view class="notice">
+    <td-notice-bar
+      content="下单 / 支付 / 售后操作需要授权手机号，请完成授权后继续"
+      left-icon="info-circle"
+    />
+  </view>
+
+  <view class="actions">
+    <!-- 手机号授权按钮（推荐） -->
+    <td-button
+      theme="primary"
+      block
+      open-type="getPhoneNumber"
+      bind:getphonenumber="onGetPhoneNumber"
+      loading="{{phoneLoading}}"
+    >
+      授权手机号（推荐）
+    </td-button>
+
+    <view class="divider">
+      <view class="divider-line" />
+      <view class="divider-text">或</view>
+      <view class="divider-line" />
+    </view>
+
+    <!-- 微信登录按钮 -->
+    <td-button
+      theme="default"
+      variant="outline"
+      block
+      bind:tap="onWechatLogin"
+      loading="{{wechatLoading}}"
+    >
+      微信登录
+    </td-button>
+  </view>
+
+  <view class="skip">
+    <text class="skip-text" bind:tap="onSkip">暂不授权，继续浏览</text>
+  </view>
+</view>

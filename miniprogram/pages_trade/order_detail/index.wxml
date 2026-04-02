@@ -1,0 +1,48 @@
+<view class="page">
+  <view wx:if="{{pageState === 'loading'}}" class="loading">
+    <td-loading theme="circular" text="加载中..." />
+  </view>
+  <view wx:elif="{{pageState === 'error'}}" class="error">
+    <td-empty description="加载失败，请重试" />
+    <view class="retry"><td-button theme="primary" bind:tap="onRetry">重试</td-button></view>
+  </view>
+  <view wx:else class="content">
+    <view class="card">
+      <td-cell-group bordered="{{true}}">
+        <td-cell title="订单号" note="{{order.order_no}}" />
+        <td-cell title="订单状态" note="{{statusText}}" />
+        <td-cell title="下单时间" note="{{createdAtText}}" />
+      </td-cell-group>
+      <view wx:if="{{showAfterSaleHint}}" class="hint">
+        <td-notice-bar content="该订单已进入售后/退款流程，请在售后记录中查看进度" />
+      </view>
+    </view>
+    <view class="card">
+      <view class="card-title">收货地址</view>
+      <AddressCard address="{{order.receiver}}" />
+    </view>
+    <view class="card">
+      <view class="card-title">商品清单</view>
+      <OrderItemList items="{{order.items}}" />
+    </view>
+    <view class="card">
+      <view class="card-title">金额</view>
+      <AmountSummary
+        total_amount_fen="{{order.total_amount_fen}}"
+        freight_fen="{{order.freight_fen}}"
+        payable_amount_fen="{{order.payable_amount_fen}}"
+      />
+    </view>
+    <view class="card" wx:if="{{showLogistics}}">
+      <view class="card-title">物流</view>
+      <LogisticsCard logistics="{{order.logistics}}" />
+    </view>
+    <view class="bottom">
+      <td-button wx:if="{{showPayBtn}}" theme="primary" block loading="{{paying}}" bind:tap="onPay">立即支付</td-button>
+      <view class="row" wx:if="{{showCancelBtn || showAfterSaleBtn}}">
+        <td-button wx:if="{{showCancelBtn}}" theme="default" variant="outline" block loading="{{cancelling}}" bind:tap="onCancel">取消订单</td-button>
+        <td-button wx:if="{{showAfterSaleBtn}}" theme="default" variant="outline" block bind:tap="onAfterSale">申请售后/退款</td-button>
+      </view>
+    </view>
+  </view>
+</view>

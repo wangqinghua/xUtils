@@ -1,0 +1,8 @@
+.list { background: #fff; }
+.item { display: flex; align-items: flex-start; padding: 24rpx 16rpx; gap: 16rpx; }
+.thumb { width: 120rpx; height: 120rpx; border-radius: 8rpx; flex-shrink: 0; }
+.info { flex: 1; }
+.name { font-size: 28rpx; color: #111; line-height: 1.4; margin-bottom: 8rpx; }
+.sku { font-size: 24rpx; color: #999; margin-bottom: 12rpx; }
+.price-row { display: flex; align-items: center; justify-content: space-between; }
+.price { font-size: 30rpx; font-weight: 700; color: #f5222d; }
